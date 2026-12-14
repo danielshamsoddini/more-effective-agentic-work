@@ -7,6 +7,8 @@ description: Prepare a compact, verifiable handoff or resume a multi-session tas
 
 Keep active work in the project's approved location or return a pasteable note. Keep the public preferences repository free of project records, private conversations, unpublished data, host names, credentials and sensitive paths.
 
+For sustained delegated work, use `long-horizon-execution` to track progress against the original acceptance check between transfers.
+
 ## Handoff
 
 ```text

@@ -13,11 +13,12 @@ State which uncertainty blocks the decision. Separate access to buyers, severity
 | --- | --- | --- |
 | Reach | Qualified buyers see the actual offer through the intended channel | Size of an online community |
 | Pain | A recent costly occurrence, current spend or an artifact of the workaround | Agreement with a hypothetical problem |
+| Desire | People voluntarily replay, keep, create, share or choose it over an available alternative | Smiles during a guided demo or novelty clicks |
 | Switching | A person tries the workflow with an appropriate real input and returns to it | Praise for a polished demo |
 | Payment | A paid order or a concrete budget decision at the offered terms | A signup or a stated hypothetical price |
 | Retention | Eligible customers use it at the next natural opportunity | Page visits or repeated developer tests |
 
-For an interview, ask about the last occurrence before pitching. Ask what they did, what it cost, what they already tried, who approved the spend and what would block switching. Avoid leading questions. For a paid tool, consider a clearly described sample, manual service or narrowly scoped pilot before building automation. For a consumer product, identify the natural repeat occasion and the moment a user gets value.
+For an interview, ask about the last occurrence before pitching. Ask what they did, what it cost, what they already tried, who approved the spend and what would block switching. Avoid leading questions. For a paid tool, consider a clearly described sample, manual service or narrowly scoped pilot before building automation. For a consumer product, let people reach the interesting moment unaided. Observe what they choose when they can leave. Separate prompted sharing from voluntary sharing and free use from buying. For a one-off keepsake, measure completion, keeping and purchase at the offered price. For a repeat experience, measure unprompted return at the next natural opportunity. Respect privacy and use consented observations.
 
 ## Precommit to a decision
 

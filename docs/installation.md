@@ -1,6 +1,6 @@
 # Local installation
 
-The installer copies a single shared profile and the self-contained skills to the selected clients. It runs locally, makes no network requests and changes no project checkout or account settings. Review the source and the preview before applying it. It does not install the clients themselves.
+The installer copies a single shared profile and the skill folders and their bundled resources to the selected clients. It runs locally, makes no network requests and changes no project checkout or account settings. Review the source and the preview before applying it. It does not install the clients themselves.
 
 | Local client | Profile | Skills |
 | --- | --- | --- |
@@ -30,10 +30,26 @@ These are independent examples. The last command clears all installed preference
 ## Behavior
 
 - `python3 install.py codex claude` lists changes without writing. Add `--apply` to install. Rerunning updates the managed copies. Profile installation uses the actual text of the shared AGENTS.md so the destination does not depend on imports into this checkout.
-- Existing profile content is preserved. A marked block with a checksum is appended. The installer refuses locally edited blocks, foreign skill files, linked skill directories and linked destination files. It checks all selected destinations before writing. File replacement is atomic per file. A system error partway through can still leave a partial installation. Fix the cause and rerun.
+- Existing profile content is preserved. A marked block with a checksum is appended. The installer refuses locally edited blocks, foreign skill files, linked skill directories and linked destination files. It checks all selected destinations before writing. File replacement is atomic per file. A system error partway through can still leave a partial installation. Fix the cause and preview again. If the interrupted run left new files outside the inventory, inspect and back them up before moving them aside and retrying.
 - For a conflict, compare the two files. Move your existing skill to a distinct name or deliberately merge its useful changes into the source before reinstalling. Preserve a backup before resolving any local changes. The installer does not decide which instructions should win.
-- `python3 install.py codex --remove --apply` removes the managed profile block and unmodified installed skills for Codex. Empty parent directories can remain. Removal covers skill names in the current checkout. Remove the previous version before pulling a revision that renames or deletes skills.
+- `python3 install.py codex --remove --apply` removes the managed profile block and unmodified installed skills for Codex. This also covers earlier managed names and resources absent from the checkout. Unrelated files are preserved. Empty parent directories can remain.
 - Install a single skill manually by copying just its folder to the client's skills location if it is absent there. Manual copies remain yours to manage. Keep the automatic installer and manual copies separate.
+
+## Updating and retiring skills
+
+Each skills directory has a `.more-effective-agentic-work.json` inventory of managed relative paths and SHA-256 hashes. It contains no prompts, results or project state. On the first upgrade from an older install, the installer recognizes its previous checksummed skill footers. Use the same checkout to preview and apply an update.
+
+```sh
+git pull --ff-only
+python3 install.py all
+python3 install.py all --apply
+```
+
+Review `remove` lines as carefully as additions. A rename appears as retiring the old files and installing the new ones. Only unmodified managed files are retired. A conflict or damaged inventory stops the preview before any client is changed. Keep the inventory with its installation. Restore a damaged one from a known good backup before trying again. For a case-only rename, remove the managed installation first, then reinstall with the intended mode preference.
+
+### Bundled files
+
+Put optional resources under `assets/`, `references/`, `scripts/`, `examples/` or `templates/` inside a skill and link them from its entry point. Use portable filenames with letters, digits, underscores, hyphens and internal dots. Avoid linked files, hidden files and reserved device names. A resource is copied byte for byte. The installer never runs scripts or marks them executable. Document the interpreter to use and review a script before running it. Keep personal data out of these folders.
 
 ## Verify in a fresh session
 

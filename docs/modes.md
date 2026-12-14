@@ -28,6 +28,12 @@ Draft a narrow offer for a private trial using approved inputs. Show one concret
 
 Look for repeated use across independent shops, evidence that the buyer owns a recurring budget, and a second costly task reachable through the same workflow. Check how much work is specific to one shop, how incumbents could bundle the feature and whether deployment can be repeated without a founder on site. The same evidence could justify a small paid pilot while leaving the case for a company weak.
 
+## When the value is enjoyment
+
+Consider a separate example. A tool turns a favorite recording into a printed keepsake. Someone can want one for a gift and never need another. A weekly retention target would penalize a product that did its job. Look for the moment a person recognizes something worth keeping. Then measure purchases among distinct people who saw the actual price. A free save is evidence of interest. It leaves willingness to pay open.
+
+For an ongoing creative toy, the natural next occasion matters more. Observe whether people choose to make another creation after the novelty fades. Use the intended experience to choose the test.
+
 ## When to switch
 
 A better detector might help if customers walk away because they spend too long clearing false alarms. A new model has little value if the real obstacle is getting permission to inspect the files. Identify the bottleneck first. Use a [research comparison](example.md) to resolve a technical claim and buyer behavior to resolve a commercial one.

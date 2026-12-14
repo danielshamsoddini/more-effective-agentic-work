@@ -1,6 +1,6 @@
 # More effective agentic work
 
-My portable working preferences and skills for Codex, Claude Code and Antigravity. Switch between scientific and commercial decisions without changing tools or losing the thread.
+My portable working preferences and 24 skills for Codex, Claude Code and Antigravity. Switch between scientific and commercial decisions without changing tools or losing the thread.
 
 [Working preferences](AGENTS.md) · [Prompts](docs/prompts.md) · [Two modes, one idea](docs/modes.md) · [Behavior checks](tests/behavior.md) · [Project starter](templates/project.md)
 
@@ -8,8 +8,8 @@ My portable working preferences and skills for Codex, Claude Code and Antigravit
 
 | Say | Use it to decide | Example |
 | --- | --- | --- |
-| [Research mode](skills/research-mode/SKILL.md) | What can we establish, and how would we know if we're wrong? | “Does this improve sample efficiency, or just throughput?” |
-| [Startup mode](skills/startup-mode/SKILL.md) | Who would pay, how do we reach them, and is it worth building? | “Would a one-time purchase work? What would make us drop it?” |
+| [Research mode](skills/research-mode/SKILL.md) | What is worth discovering, and how would we know if we were wrong? | “Does this improve sample efficiency, or just throughput?” |
+| [Startup mode](skills/startup-mode/SKILL.md) | Who would want this, who pays, and can we reach them? | “Would a one-time purchase work? What would make us drop it?” |
 | Auto mode | Follow the current task. This is the default. | “Back to auto mode. Shorten my email.” |
 
 Use plain language. A mode applies to the task and related follow-ups. Switch in the same conversation. For a mixed question, ask for both verdicts. Startup mode distinguishes **near-term revenue** from **building a durable company**. You can prioritize either one or compare them. Neither mode expands permission to act.
@@ -37,12 +37,23 @@ The first installer command previews changes. The second writes them. Substitute
 
 For an optional preference on one client, run `python3 install.py codex --mode startup --apply`. Both modes stay available. See [installation details](docs/installation.md) for updates, project defaults and resets.
 
+## First week with a project
+
+- **Get oriented.** Ask the agent to trace one real workflow, verify the baseline and capture a failure that could fool the next person. Use the [project starter](templates/project.md).
+- **Delegate a result.** Specify the outcome, what must stay fixed and the resources available. Ask for a check that would fail on a convincing wrong answer. Use the [prompt examples](docs/prompts.md) for larger assignments.
+- **Learn from a correction.** Keep the [record](skills/improve-workflow/assets/correction.md) private. Test the smallest general rule on the failure and a case it should leave alone. Compare responses with the [paired trials](evals/README.md) before expanding the shared preferences.
+
 ## Pick a skill
 
-You can use plain language or specify the skill name. Each skill is a self-contained Markdown file. Use only the ones that help with the current question.
+You can use plain language or specify the skill name. Each skill has a short entry point. Open bundled material only when needed. Use only the ones that help with the current question.
 
 | I want to… | Skill | What I should get back |
 | --- | --- | --- |
+| Prepare an unfamiliar repo for future agents | [project-onboarding](skills/project-onboarding/SKILL.md) | A verified baseline, local guidance and a way to detect a false pass |
+| Generate original scientific directions | [research-ideation](skills/research-ideation/SKILL.md) | Distinct mechanisms, surprising predictions and a test to separate them |
+| Diagnose a failure or regression | [systematic-debugging](skills/systematic-debugging/SKILL.md) | First divergence, competing causes and evidence |
+| Delegate a result across sessions or long jobs | [long-horizon-execution](skills/long-horizon-execution/SKILL.md) | Verified milestones, recoverable state and the integrated result |
+| Refine the experience of using a product | [product-taste](skills/product-taste/SKILL.md) | A distinctive interaction, specific changes and a way to check them |
 | Find overlooked buyers and problems | [opportunity-scout](skills/opportunity-scout/SKILL.md) | Evidence, substitutes, a channel and reasons to pass |
 | Find out whether anyone would pay | [demand-test](skills/demand-test/SKILL.md) | An offer, a measurable action and a decision rule |
 | Check price, distribution and workload | [product-economics](skills/product-economics/SKILL.md) | Break-even sales, traffic requirements and sensitivity to assumptions |
@@ -80,7 +91,7 @@ python3 install.py all
 python3 install.py all --apply
 ```
 
-To uninstall, preview with `python3 install.py all --remove`, then add `--apply`. Run `python3 -B -m unittest discover -s tests -v` to check the repository and installer offline. See [installation details](docs/installation.md) for locations, conflicts and limits. The [behavior checks](tests/behavior.md) exercise judgment separately from the installer.
+Review planned removals. The installer tracks managed files per client and retires unchanged copies when a skill is renamed or removed. To uninstall, preview with `python3 install.py all --remove`, then add `--apply`. Run `python3 -B -m unittest discover -s tests -v` to check the repository and installer offline. See [installation details](docs/installation.md) for locations, conflicts and limits. The [behavior checks](tests/behavior.md) exercise judgment separately from the installer. See the [initial pilot and repeatable comparison](evals/README.md) for what was measured and what remains open.
 
 ## Influences
 

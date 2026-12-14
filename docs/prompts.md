@@ -2,9 +2,29 @@
 
 Replace bracketed text. Give the agent the evidence, the important choices and the limit of its authority. A prompt can be one sentence if the task is already clear. In a client without skill discovery, include the relevant file.
 
+## I want a repository ready for sustained agent work
+
+> Use project-onboarding. Trace [real workflow] and verify the baseline using disposable local checks. Preserve existing guidance and local edits. Update project instructions with verified commands, boundaries and a known false pass. Rank gaps by what would cost the next agent the most time or cause a wrong conclusion.
+
+## I want original scientific ideas
+
+> Research mode. Use research-ideation. What do researchers assume about [capability] that we could challenge? Explore distinct mechanisms, including an idea borrowed from another field. Tell me what would surprise a skeptical expert, the strongest rival, and the cheapest test on which they predict different outcomes. Keep speculation explicit. No runs.
+
+## I want to understand a failure
+
+> Use systematic-debugging. [Expected behavior] instead produced [observation]. Find the first divergence, test competing causes with the existing evidence and give me the smallest discriminating check. Diagnose only.
+
+## I want an agent to own the full assignment
+
+> Use long-horizon-execution. Deliver [outcome] verified by [acceptance case] within [authority and budget]. Test the riskiest assumption early. Keep recoverable state in [approved location]. Continue through routine decisions. Preserve the original finish line across interruptions. Flag any unresolved tradeoff that changes the goal.
+
+## I want a product someone actually wants to use
+
+> Startup mode. Use product-taste. Review [experience] for [audience and occasion]. Walk through first use, a mistake and the reason someone would return or keep it. Compare with [references]. Identify the moment worth polishing and three things to cut or change. Critique only.
+
 ## I want commercial opportunities
 
-> Startup mode. Look for [number] distinct opportunities a small part-time team could investigate. Look beyond obvious software categories. Find buyers already spending time or money on a workaround. Shortlist by first revenue and separately by long-term company potential. Include sources, strongest substitutes, first acquisition channel, what an agent can verify and explicit rejection reasons. Stay in exploration.
+> Startup mode. Look for [number] distinct opportunities a small part-time team could investigate. Look beyond obvious software categories. Include overlooked paid workflows and products people might want for fun or expression. Find evidence appropriate to each. Shortlist by first revenue and separately by long-term company potential. Include sources, strongest substitutes, first acquisition channel, what an agent can verify and explicit rejection reasons. Stay in exploration.
 
 ## I need to decide whether to build
 

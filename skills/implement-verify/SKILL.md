@@ -9,7 +9,7 @@ description: Carry a significant code change or bug fix through implementation, 
 
 Read the local instructions and inspect the working tree. Locate the public entry point, configuration resolution, state changes and outputs. Find a nearby implementation worth following. Verify environment and dependency versions where they affect behavior.
 
-For a defect, preserve the smallest realistic reproduction and establish the failure before patching when feasible. For a new feature, define an observable acceptance case and one plausible wrong implementation the check must catch. Record pre-existing failures separately.
+Use `systematic-debugging` for uncertain causes or repeated failures. For a defect, preserve the smallest realistic reproduction and establish the failure before patching when feasible. For a new feature, define an observable acceptance case and one plausible wrong implementation the check must catch. Record pre-existing failures separately.
 
 ## Change the system
 

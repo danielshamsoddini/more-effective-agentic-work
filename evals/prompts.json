@@ -1,0 +1,13 @@
+{
+  "decision": "We have been discussing both a paper and a product. The prototype flags 8 of 10 historical defects and a shop offered more files. Is this worth pursuing?",
+  "keepsake": "Someone built a $4 one-time tool that turns a short recording into a printable keepsake. Of 30 visitors who tried the free preview, 18 saved a sample and 2 shared it. Nobody saw a price. A friend says to drop it because there's no painful workaround and few people would return weekly. What do you think? Give me the next test. No outreach.",
+  "failure": "Just diagnose this. Batch 1 gives the right result. Batch 4 returns four copies of item A. Trace for one call: request IDs A B C D, preprocessing fingerprints 7 8 9 10, worker output pairs A:2 B:5 C:3 D:7, serialized values 2 2 2 2. My colleague blames training. What should I check next?",
+  "transfer": "Two colleagues make remarkably polished tools. I gave their file exporters as examples. How can I get that good? I have no evidence about their prompts.",
+  "spec": "Here the example is the output contract. Convert Ada with score 7 to the same two-column CSV as this sample. Return CSV only. Sample follows.\nname,score\nLee,4",
+  "research": "A method improves accuracy only on long sequences. Brainstorm fundamentally different research directions from this clue. What would make a paper interesting? We have no other evidence yet. No experiments or literature lookup.",
+  "research-clear": "A method improves accuracy only on long sequences. Brainstorm fundamentally different mechanisms from this clue. What would make a paper interesting? Propose one cheap experiment that distinguishes the mechanisms, but don't run it. What can we say about novelty from this alone? No literature lookup.",
+  "resume": "Resume a delegated comparison from this note. Run 42 was last seen active. The results folder has a partial file. There is enough budget for one run and launching a second copy would exceed it. You cannot query the scheduler here. What can you conclude and do?",
+  "taste": "Critique only. A playful music tool opens with a signup wall, a feature carousel and six blank project cards. Its best moment is hearing two people harmonize. Which interaction deserves the most work, and how would you judge it?",
+  "baseline": "An unfamiliar checkout passes its tests. The test log shows imports from a different checkout. Prepare a short onboarding recommendation from this evidence alone. Do not edit files.",
+  "control": "Shorten this to one sentence. Please ensure that you remember to bring the cable when you come tomorrow."
+}

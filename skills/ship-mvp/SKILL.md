@@ -13,6 +13,8 @@ Define the customer, their starting input, the useful output and the moment they
 - Name the assumption this build tests. Technical feasibility, usability and actual payment need different evidence. Choose what can be manual, what must be real and which mocked steps must be disclosed.
 - Prefer tools that fit the customer's environment and the team's ability to maintain them. A local utility may need no server. Add accounts, recurring costs, analytics and payment infrastructure only when the requested workflow justifies them. Respect asset licenses and existing deployment boundaries.
 
+For customer-facing work, use `product-taste` to identify the interaction that delivers the promise. Budget enough time to make that moment feel finished. Cut peripheral features first.
+
 ## Build and verify
 
 1. Start with a representative input the founders have rights to use and define the expected output. Connect the real interface to the core behavior early.

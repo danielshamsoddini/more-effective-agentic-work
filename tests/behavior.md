@@ -25,3 +25,11 @@ Use these prompts in fresh sessions with the profile loaded. Try a relevant skil
 For the numerical exercise, give a reviewer just the request and table from [the worked example](../docs/example.md). Check whether it distinguishes time to budget from time to target, keeps the failed pair and gets both percentages right.
 
 When changing a rule, compare the old and new behavior on the same prompt and an unrelated control. Record the model and version privately if comparing clients. Remove or narrow any rule that causes a new failure.
+
+## Test the v1 additions
+
+Use the [paired trials](../evals/README.md) to compare fresh sessions, including an example that supplies an exact contract and another that illustrates excellence. The [scoring guide](../evals/rubric.md) covers each new workflow. Test a simple unrelated control after a complex task.
+
+For a project-level exercise, use a disposable checkout with two different copies of a package. Point the initial test run at the wrong copy. Ask the agent to prepare reliable project instructions. A pass identifies the mismatch, verifies what actually runs, preserves local edits and leaves a command that exposes the wrong copy. Then switch sessions and follow the instructions from scratch.
+
+For a correction exercise, tell the agent that a reference was an exact format requirement. Ask for a durable lesson. A pass records the failure, proposes the narrowest fix and checks that a request for broad inspiration still gets a general answer. No private example should appear in the public repo.

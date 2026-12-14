@@ -168,3 +168,113 @@ class InstallTest(unittest.TestCase):
             self.skipTest("symlinks unavailable")
         self.assertIn("symbolic link", self.cli("codex", "--apply", success=False))
         self.assertFalse((self.root / "SKILL.md").exists())
+
+    def test_retire_and_rename_across_clients(self):
+        self.cli("all", "--apply")
+        locations = [self.home / part for part in
+                     (".agents/skills", ".claude/skills", ".gemini/config/skills")]
+        source = self.source / "skills"
+        shutil.rmtree(source / "project-onboarding")
+        (source / "research-brief").rename(source / "replacement")
+        for folder in locations:
+            (folder / "project-onboarding/mine.txt").write_bytes(b"my notes")
+        preview = self.cli("all")
+        self.assertIn("remove", preview)
+        self.assertIn("replacement", preview)
+        self.assertTrue(all((p / "research-brief").is_dir() for p in locations))
+        self.cli("all", "--apply")
+        for folder in locations:
+            self.assertFalse((folder / "research-brief").exists())
+            self.assertTrue((folder / "replacement/SKILL.md").is_file())
+            self.assertFalse((folder / "project-onboarding/assets").exists())
+            self.assertEqual([f.name for f in (folder / "project-onboarding").iterdir()],
+                             ["mine.txt"])
+        self.assertIn("No changes", self.cli("all"))
+        shutil.rmtree(source)
+        self.cli("all", "--apply", "--remove")
+        self.assertEqual(sorted(f.read_bytes() for f in self.home.rglob("*") if f.is_file()),
+                         [b"my notes"] * 3)
+
+    def test_migrate_retired_legacy_skill_and_keep_foreign_files(self):
+        folder = self.home / ".agents/skills"
+        legacy = folder / "old-name/SKILL.md"
+        foreign = folder / "unrelated/SKILL.md"
+        for path in (legacy, foreign):
+            path.parent.mkdir(parents=True)
+        body = b"older release\n"
+        legacy.write_bytes(body + b"<!-- more-effective-agentic-work:skill "
+                           + hashlib.sha256(body).hexdigest().encode() + b" -->\n")
+        foreign.write_bytes(b"unrelated")
+        self.cli("codex", "--apply")
+        self.assertFalse(legacy.exists())
+        self.assertTrue((folder / ".more-effective-agentic-work.json").is_file())
+        self.cli("codex", "--remove", "--apply")
+        self.assertEqual(foreign.read_bytes(), b"unrelated")
+
+    def test_bundles_are_copied_verbatim_and_pruned(self):
+        source = self.source / "skills/design-review"
+        dest = self.home / ".claude/skills/design-review"
+        samples = {"references/table.md": b"Example\r\n",
+                   "assets/nested/sample.bin": bytes(range(256)),
+                   "examples/tiny.txt": b"one", "templates/record.md": b"two",
+                   "scripts/sample.py": b"raise RuntimeError('never execute bundles')"}
+        for name, value in samples.items():
+            (source / name).parent.mkdir(parents=True)
+            (source / name).write_bytes(value)
+        self.cli("claude", "--apply")
+        for name, value in samples.items():
+            self.assertEqual((dest / name).read_bytes(), value)
+        (source / "scripts/sample.py").unlink()
+        (source / "references/table.md").write_bytes(b"two")
+        self.cli("claude", "--apply")
+        self.assertFalse((dest / "scripts").exists())
+        self.assertEqual((dest / "references/table.md").read_bytes(), b"two")
+        self.cli("claude", "--remove", "--apply")
+        self.assertFalse(dest.exists())
+
+    def test_edited_retired_asset_prevents_all_writes(self):
+        self.cli("all", "--apply")
+        target = self.home / ".gemini/config/skills/improve-workflow/assets/correction.md"
+        target.write_bytes(b"my changes")
+        shutil.rmtree(self.source / "skills/improve-workflow")
+        for option in ((), ("--remove",)):
+            self.assertIn("local edits", self.cli("all", "--apply", *option, success=False))
+            self.assertEqual(target.read_bytes(), b"my changes")
+            self.assertTrue((self.home / ".agents/skills/improve-workflow/SKILL.md").exists())
+
+    def test_corrupt_inventory_stops_before_removal(self):
+        self.cli("codex", "--apply")
+        path = self.home / ".agents/skills/.more-effective-agentic-work.json"
+        path.write_bytes(path.read_bytes().replace(b"SKILL.md", b"OTHER.md"))
+        self.assertIn("inventory", self.cli("codex", "--remove", "--apply", success=False))
+        self.assertTrue((self.home / ".codex/AGENTS.md").exists())
+
+    def test_reject_unsafe_resource_paths_even_with_valid_checksum(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("installer", self.source / "install.py")
+        installer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(installer)
+        for key in ("../bad/SKILL.md", "x/assets/../../notes", "x/my.txt",
+                    "x/scripts/C:other", "x/assets/.env", "x/assets/a\\b", "/foo/SKILL.md"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                installer.load_inventory(installer.inventory_bytes(
+                    {"x/SKILL.md": "a" * 64, key: "b" * 64}))
+
+    def test_refuse_nested_symlink_and_foreign_resource(self):
+        self.cli("codex", "--apply")
+        folder = self.home / ".agents/skills/design-review"
+        asset = self.source / "skills/design-review/assets/notes.txt"
+        asset.parent.mkdir()
+        asset.write_bytes(b"source")
+        target = folder / "assets"
+        target.mkdir()
+        (target / "notes.txt").write_bytes(b"foreign")
+        self.cli("codex", "--apply", success=False)
+        self.assertEqual((target / "notes.txt").read_bytes(), b"foreign")
+        target.rename(self.root / "outside")
+        try:
+            target.symlink_to(self.root / "outside", target_is_directory=True)
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        self.assertIn("symbolic link", self.cli("codex", "--apply", success=False))
+        self.assertEqual((self.root / "outside/notes.txt").read_bytes(), b"foreign")

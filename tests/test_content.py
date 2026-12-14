@@ -21,7 +21,11 @@ class ContentTest(unittest.TestCase):
             with self.subTest(skill=folder.name):
                 self.assertRegex(folder.name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
                 self.assertLessEqual(len(folder.name), 64)
-                self.assertEqual([f.name for f in folder.iterdir()], ["SKILL.md"])
+                self.assertTrue((folder / "SKILL.md").is_file())
+                for resource in folder.iterdir():
+                    if resource.name != "SKILL.md":
+                        self.assertTrue(resource.is_dir())
+                        self.assertIn(resource.name, {"scripts", "references", "assets", "templates", "examples"})
                 source = (folder / "SKILL.md").read_text(encoding="utf-8")
                 lines = source.splitlines()
                 self.assertEqual(lines[:2], ["---", "name: " + folder.name])
@@ -33,7 +37,8 @@ class ContentTest(unittest.TestCase):
                 self.assertEqual(readme.count(f"(skills/{folder.name}/SKILL.md)"), 1)
 
     def test_internal_links(self):
-        for parent in (ROOT, ROOT / "docs", ROOT / "tests", ROOT / "templates"):
+        for parent in (ROOT, ROOT / "docs", ROOT / "tests", ROOT / "templates", ROOT / "evals",
+                       *(ROOT / "skills").iterdir()):
             for path in parent.glob("*.md"):
                 body = path.read_text(encoding="utf-8")
                 for target in re.findall(r"\]\(([^ )]+)\)", body):
@@ -52,6 +57,20 @@ class ContentTest(unittest.TestCase):
         for name in ("opportunity-scout", "demand-test", "product-economics", "ship-mvp"):
             self.assertIn(name, startup)
             self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
+
+    def test_workflows_and_bundled_resources(self):
+        skills = ROOT / "skills"
+        prompts = (ROOT / "docs/prompts.md").read_text(encoding="utf-8")
+        for name in ("research-ideation", "project-onboarding", "systematic-debugging",
+                     "product-taste", "long-horizon-execution"):
+            self.assertIn(name, prompts)
+            self.assertTrue((skills / name / "SKILL.md").is_file())
+        for mode, linked in (("research-mode", "research-ideation"),
+                             ("startup-mode", "product-taste")):
+            self.assertIn(linked, (skills / mode / "SKILL.md").read_text(encoding="utf-8"))
+        for path in skills.glob("*/assets/*.md"):
+            self.assertIn(f"(assets/{path.name})",
+                          (path.parents[1] / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_ask_when_mode_unclear(self):
         for name in ("AGENTS.md", "docs/chat-instructions.md"):
