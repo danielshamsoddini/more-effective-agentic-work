@@ -16,7 +16,8 @@ Both modes and all workflows install together. The mode is an instruction to the
 
 - In chat, say “startup mode” or “research mode” for the current task and its follow-ups. Say “auto mode” to clear that choice. Start an unrelated topic normally.
 - In the target project's instructions, optionally state a default for that project. For example, “Use startup mode here. Prioritize first revenue and low maintenance.” An explicit request takes precedence.
-- For ambiguous work, optionally set a local fallback by client. Omit the flag on routine updates to preserve each client's current fallback. New installations default to auto. An explicit task and its clear purpose take priority over the machine fallback.
+- Optionally set a preference by client. Omit the flag on routine updates to preserve each client's current preference. New installations default to auto.
+- If genuinely unsure which mode to use, ask the user and wait before doing mode-specific work. This applies even with a project or client preference. An explicit choice, a clear goal or a request for both needs no confirmation.
 
 ```sh
 python3 install.py codex --mode research --apply
@@ -24,7 +25,7 @@ python3 install.py claude antigravity --mode startup --apply
 python3 install.py all --mode auto --apply
 ```
 
-These are independent examples. The last command clears all installed fallbacks. Remove `--apply` for a preview. To test both lenses in one session, use [the same idea twice](modes.md).
+These are independent examples. The last command clears all installed preferences for mode selection. Remove `--apply` for a preview. To test both lenses in one session, use [the same idea twice](modes.md).
 
 ## Behavior
 

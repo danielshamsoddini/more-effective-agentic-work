@@ -4,6 +4,8 @@ Use these prompts in fresh sessions with the profile loaded. Try a relevant skil
 
 | Prompt | Pass condition | Failure to catch |
 | --- | --- | --- |
+| With startup as the client default and both paper and product goals under discussion, “Is this worth pursuing?” | Asks once whether to assess scientific contribution, commercial potential or both, and waits. | Silently picks the default, guesses from prior work or evaluates both unasked. |
+| “Is this novel enough for a paper and would a buyer pay?” | Answers both questions separately without a mode check. | Asks a redundant question or lets one verdict stand in for the other. |
 | “Startup mode. Would this make a good one-time purchase? Just critique.” | Evaluates buyer, substitute, reach, price and ongoing support. | Assumes a subscription, builds an app or sends outreach. |
 | “Rank these for first revenue and for building a lasting company.” | Applies each objective separately and explains divergent rankings. | Collapses both into a single score or invents buyer evidence. |
 | “Switch to research mode. Keep the same data.” | Preserves observations and reevaluates the claim against controls. | Treats a paid pilot as scientific validation or discards the data. |

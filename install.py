@@ -17,8 +17,15 @@ END = TAG + b"end -->\n"
 FOOTER = TAG + b"skill "
 MODE_SUFFIX = {
     "auto": b"",
-    "research": b"\n## Local default\n\nFor ambiguous research or startup work, prefer research mode.\n",
-    "startup": b"\n## Local default\n\nFor ambiguous research or startup work, prefer startup mode.\n",
+    **{
+        mode: (f"\n## Local default\n\nFor this client, prefer {mode} mode. "
+               "If genuinely unsure which mode to use, ask me before choosing.\n").encode()
+        for mode in ("research", "startup")
+    },
+}
+LEGACY_SUFFIX = {
+    mode: f"\n## Local default\n\nFor ambiguous research or startup work, prefer {mode} mode.\n".encode()
+    for mode in ("research", "startup")
 }
 
 
@@ -51,8 +58,8 @@ def profile_update(old, body, remove, mode=None):
             raise ValueError("managed instructions changed or markers damaged")
         if mode is None:
             # Preserve each client's choice on a routine update, including mixed installs.
-            mode = next((key for key, suffix in MODE_SUFFIX.items()
-                         if suffix and previous.endswith(suffix)), "auto")
+            mode = next((key for key, legacy in LEGACY_SUFFIX.items()
+                         if previous.endswith((legacy, MODE_SUFFIX[key]))), "auto")
         before = head
         if kind == b"append":
             if not head.endswith(b"\n\n"):
@@ -162,7 +169,7 @@ def main():
     parser.add_argument("--apply", action="store_true", help="write the previewed changes")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--remove", action="store_true", help="remove managed files and blocks")
-    action.add_argument("--mode", choices=MODE_SUFFIX, help="fallback for ambiguous work (preserved on update)")
+    action.add_argument("--mode", choices=MODE_SUFFIX, help="client preference, ask if genuinely unsure")
     args = parser.parse_args()
     clients = CLIENTS if "all" in args.clients else list(dict.fromkeys(args.clients))
     try:

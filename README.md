@@ -14,6 +14,8 @@ My portable working preferences and skills for Codex, Claude Code and Antigravit
 
 Use plain language. A mode applies to the task and related follow-ups. Switch in the same conversation. For a mixed question, ask for both verdicts. Startup mode distinguishes **near-term revenue** from **building a durable company**. You can prioritize either one or compare them. Neither mode expands permission to act.
 
+If the agent is genuinely unsure which mode to use, it asks you before choosing, even with a default configured. For example, “Do you want to know if the method is novel, if buyers would pay, or both?”
+
 ## Use it
 
 **In a chat with GitHub access**, paste this once, then give the task. A public repository is an explicit source of instructions. It cannot change your account settings or guarantee recall in another chat.
@@ -33,7 +35,7 @@ python3 install.py all --apply
 
 The first installer command previews changes. The second writes them. Substitute `codex`, `claude`, `antigravity`, or a space-separated list for `all`. On Windows, use `py -3` if that is your Python launcher. Start a fresh session in the project you actually work on. Ask it to locate your working preferences and the `controlled-experiment` skill, then summarize the rule about independent training runs.
 
-For an optional fallback on one client, run `python3 install.py codex --mode startup --apply`. Both modes stay available. See [installation details](docs/installation.md) for updates, project defaults and resets.
+For an optional preference on one client, run `python3 install.py codex --mode startup --apply`. Both modes stay available. See [installation details](docs/installation.md) for updates, project defaults and resets.
 
 ## Pick a skill
 

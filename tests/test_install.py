@@ -1,5 +1,6 @@
 """Offline checks against disposable profiles only."""
 
+import hashlib
 from pathlib import Path
 import os
 import shutil
@@ -104,7 +105,7 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((self.home / "other/CLAUDE.md").is_file())
         self.assertTrue((self.home / "other/skills/design-review/SKILL.md").is_file())
 
-    def test_mode_fallback_is_per_client_and_survives_updates(self):
+    def test_mode_preference_is_per_client_and_survives_updates(self):
         self.cli("codex", "--mode", "research", "--apply")
         self.cli("claude", "--mode", "startup", "--apply")
         self.cli("all", "--apply")
@@ -121,9 +122,27 @@ class InstallTest(unittest.TestCase):
             if choice:
                 self.assertEqual(content.count("## Local default"), 1)
                 self.assertIn(f"prefer {choice} mode.", content)
+                self.assertIn("ask me before choosing", content.split("## Local default")[1])
             else:
                 self.assertNotIn("## Local default", content)
         self.assertIn("No changes", self.cli("all", "--apply"))
+
+    def test_legacy_preferences_upgrade_without_silent_mode_selection(self):
+        for name, mode in ((".codex/AGENTS.md", "startup"), (".claude/CLAUDE.md", "research")):
+            dest = self.home / name
+            dest.parent.mkdir()
+            previous = (f"# Old profile\n\n## Local default\n\n"
+                        f"For ambiguous research or startup work, prefer {mode} mode.\n").encode()
+            signature = hashlib.sha256(previous).hexdigest().encode()
+            dest.write_bytes(b"<!-- more-effective-agentic-work:begin new " + signature
+                             + b" -->\n" + previous + b"<!-- more-effective-agentic-work:end -->\n")
+        self.cli("codex", "claude", "--apply")
+        for name, mode in ((".codex/AGENTS.md", "startup"), (".claude/CLAUDE.md", "research")):
+            content = (self.home / name).read_text(encoding="utf-8")
+            self.assertIn(f"prefer {mode} mode.", content)
+            self.assertNotIn("For ambiguous research or startup work", content)
+            self.assertIn("ask me before choosing", content.split("## Local default")[1])
+        self.assertIn("No changes", self.cli("codex", "claude"))
 
     def test_mode_switch_preview_reset_and_remove(self):
         profile = self.home / ".codex/AGENTS.md"

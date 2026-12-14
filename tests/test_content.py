@@ -52,3 +52,8 @@ class ContentTest(unittest.TestCase):
         for name in ("opportunity-scout", "demand-test", "product-economics", "ship-mvp"):
             self.assertIn(name, startup)
             self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
+
+    def test_ask_when_mode_unclear(self):
+        for name in ("AGENTS.md", "docs/chat-instructions.md"):
+            profile = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("unsure which mode to use, ask me before choosing", profile)
