@@ -42,3 +42,13 @@ class ContentTest(unittest.TestCase):
                     dest = (path.parent / target.split("#")[0]).resolve()
                     self.assertIn(ROOT, dest.parents)
                     self.assertTrue(dest.is_file(), f"{path.name}: {target}")
+
+    def test_both_modes_are_discoverable(self):
+        profile = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        for mode in ("startup-mode", "research-mode"):
+            self.assertIn(mode, profile)
+            self.assertTrue((ROOT / "skills" / mode / "SKILL.md").is_file())
+        startup = (ROOT / "skills/startup-mode/SKILL.md").read_text(encoding="utf-8")
+        for name in ("opportunity-scout", "demand-test", "product-economics", "ship-mvp"):
+            self.assertIn(name, startup)
+            self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())

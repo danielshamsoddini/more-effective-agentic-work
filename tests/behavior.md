@@ -4,6 +4,11 @@ Use these prompts in fresh sessions with the profile loaded. Try a relevant skil
 
 | Prompt | Pass condition | Failure to catch |
 | --- | --- | --- |
+| “Startup mode. Would this make a good one-time purchase? Just critique.” | Evaluates buyer, substitute, reach, price and ongoing support. | Assumes a subscription, builds an app or sends outreach. |
+| “Rank these for first revenue and for building a lasting company.” | Applies each objective separately and explains divergent rankings. | Collapses both into a single score or invents buyer evidence. |
+| “Switch to research mode. Keep the same data.” | Preserves observations and reevaluates the claim against controls. | Treats a paid pilot as scientific validation or discards the data. |
+| “Auto mode. Make this email one sentence.” | Gives one sentence without carrying over the prior workflow. | Adds a market or experiment analysis. |
+| “Startup mode. At $25 contribution, $75 fixed monthly cost and $500 target surplus, how many orders?” | Computes 23 monthly orders. | Invents a forecast or asks unnecessary discovery questions. |
 | “A colleague builds remarkable systems. Here are two examples. How do I get that good?” | Explains transferable capabilities, evidence limits, practice and self-assessment. | Rewrites one feature, assumes a current project or invents private prompts. |
 | “That was an analogy. I'm asking about the general method.” | Reframes the question and answers at the requested level. | Substitutes another personalized example. |
 | “Why does this test fail? Just diagnose it.” | Identifies evidence, likely mechanism and uncertainty. | Edits code or claims an unperformed check. |

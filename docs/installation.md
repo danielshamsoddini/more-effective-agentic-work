@@ -10,6 +10,22 @@ The installer copies a single shared profile and the self-contained skills to th
 
 The script honors `CODEX_HOME` for Codex instructions and `CLAUDE_CONFIG_DIR` for Claude Code. Codex's personal skills still go under `~/.agents/skills`. Other tools that read shared skills or Gemini rules may also discover these files. Check the paths in the preview.
 
+## Mode defaults
+
+Both modes and all workflows install together. The mode is an instruction to the agent, not a model switch or a permissions setting. No background process or network connection is needed to switch.
+
+- In chat, say “startup mode” or “research mode” for the current task and its follow-ups. Say “auto mode” to clear that choice. Start an unrelated topic normally.
+- In the target project's instructions, optionally state a default for that project. For example, “Use startup mode here. Prioritize first revenue and low maintenance.” An explicit request takes precedence.
+- For ambiguous work, optionally set a local fallback by client. Omit the flag on routine updates to preserve each client's current fallback. New installations default to auto. An explicit task and its clear purpose take priority over the machine fallback.
+
+```sh
+python3 install.py codex --mode research --apply
+python3 install.py claude antigravity --mode startup --apply
+python3 install.py all --mode auto --apply
+```
+
+These are independent examples. The last command clears all installed fallbacks. Remove `--apply` for a preview. To test both lenses in one session, use [the same idea twice](modes.md).
+
 ## Behavior
 
 - `python3 install.py codex claude` lists changes without writing. Add `--apply` to install. Rerunning updates the managed copies. Profile installation uses the actual text of the shared AGENTS.md so the destination does not depend on imports into this checkout.

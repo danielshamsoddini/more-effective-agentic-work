@@ -104,6 +104,42 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((self.home / "other/CLAUDE.md").is_file())
         self.assertTrue((self.home / "other/skills/design-review/SKILL.md").is_file())
 
+    def test_mode_fallback_is_per_client_and_survives_updates(self):
+        self.cli("codex", "--mode", "research", "--apply")
+        self.cli("claude", "--mode", "startup", "--apply")
+        self.cli("all", "--apply")
+        profile = self.source / "AGENTS.md"
+        profile.write_bytes(profile.read_bytes() + b"\nUpdate shared guidance.\n")
+        self.cli("all", "--apply")
+        for relative, choice in ((".codex/AGENTS.md", "research"),
+                                 (".claude/CLAUDE.md", "startup"),
+                                 (".gemini/AGENTS.md", None)):
+            content = (self.home / relative).read_text(encoding="utf-8")
+            self.assertIn("Update shared guidance.", content)
+            self.assertIn("startup-mode", content)
+            self.assertIn("research-mode", content)
+            if choice:
+                self.assertEqual(content.count("## Local default"), 1)
+                self.assertIn(f"prefer {choice} mode.", content)
+            else:
+                self.assertNotIn("## Local default", content)
+        self.assertIn("No changes", self.cli("all", "--apply"))
+
+    def test_mode_switch_preview_reset_and_remove(self):
+        profile = self.home / ".codex/AGENTS.md"
+        profile.parent.mkdir()
+        profile.write_bytes(b"existing")
+        self.cli("codex", "--mode", "startup")
+        self.assertEqual(profile.read_bytes(), b"existing")
+        for choice in ("startup", "research", "auto"):
+            self.cli("codex", "--mode", choice, "--apply")
+            data = profile.read_bytes()
+            self.assertEqual(data.count(b"## Local default"), int(choice != "auto"))
+            if choice != "auto":
+                self.assertIn(f"prefer {choice} mode.".encode(), data)
+        self.cli("codex", "--remove", "--apply")
+        self.assertEqual(profile.read_bytes(), b"existing")
+
     def test_refuse_linked_skill(self):
         dest = self.home / ".agents/skills"
         dest.mkdir(parents=True)

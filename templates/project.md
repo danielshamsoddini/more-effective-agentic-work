@@ -4,6 +4,8 @@ Copy useful parts into the target project's instructions. Replace placeholders w
 
 ## Purpose and boundaries
 
+Optional project default: auto / research / startup. Pick one. In startup projects, record the current priority (near-term revenue, durable company or both), audience, distribution assumptions, time and cash limits, and permitted resources. In research projects, record the claim, comparator and evaluation protocol. A task-specific request can change the mode.
+
 - What this project does and which component owns what.
 - Stable constraints and deliberate exclusions. Identify hidden dependencies and known traps.
 - Authoritative config and how command-line overrides, environment and defaults combine.

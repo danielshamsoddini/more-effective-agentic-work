@@ -1,14 +1,24 @@
 # More effective agentic work
 
-My portable working preferences and research skills for Codex, Claude Code and Antigravity. The goal is to delegate serious work, retain control of the decisions that matter and make the results easy to check.
+My portable working preferences and skills for Codex, Claude Code and Antigravity. Switch between scientific and commercial decisions without changing tools or losing the thread.
 
-[Working preferences](AGENTS.md) · [Prompts](docs/prompts.md) · [Worked example](docs/example.md) · [Behavior checks](tests/behavior.md) · [Project starter](templates/project.md)
+[Working preferences](AGENTS.md) · [Prompts](docs/prompts.md) · [Two modes, one idea](docs/modes.md) · [Behavior checks](tests/behavior.md) · [Project starter](templates/project.md)
+
+## Choose a mode
+
+| Say | Use it to decide | Example |
+| --- | --- | --- |
+| [Research mode](skills/research-mode/SKILL.md) | What can we establish, and how would we know if we're wrong? | “Does this improve sample efficiency, or just throughput?” |
+| [Startup mode](skills/startup-mode/SKILL.md) | Who would pay, how do we reach them, and is it worth building? | “Would a one-time purchase work? What would make us drop it?” |
+| Auto mode | Follow the current task. This is the default. | “Back to auto mode. Shorten my email.” |
+
+Use plain language. A mode applies to the task and related follow-ups. Switch in the same conversation. For a mixed question, ask for both verdicts. Startup mode distinguishes **near-term revenue** from **building a durable company**. You can prioritize either one or compare them. Neither mode expands permission to act.
 
 ## Use it
 
 **In a chat with GitHub access**, paste this once, then give the task. A public repository is an explicit source of instructions. It cannot change your account settings or guarantee recall in another chat.
 
-> Read AGENTS.md from https://github.com/danielshamsoddini/more-effective-agentic-work and use it as my working preferences for this conversation. Use the README skill table to open only the SKILL.md relevant to my request. If you cannot read the files, tell me. My task is …
+> Read AGENTS.md from https://github.com/danielshamsoddini/more-effective-agentic-work and use it as my working preferences for this conversation. Use the README tables to open the relevant mode and skill files. If you cannot read the files, tell me. Startup mode. My task is …
 
 For a shorter version that fits in ChatGPT's instructions field, use [this text](docs/chat-instructions.md).
 
@@ -23,12 +33,18 @@ python3 install.py all --apply
 
 The first installer command previews changes. The second writes them. Substitute `codex`, `claude`, `antigravity`, or a space-separated list for `all`. On Windows, use `py -3` if that is your Python launcher. Start a fresh session in the project you actually work on. Ask it to locate your working preferences and the `controlled-experiment` skill, then summarize the rule about independent training runs.
 
+For an optional fallback on one client, run `python3 install.py codex --mode startup --apply`. Both modes stay available. See [installation details](docs/installation.md) for updates, project defaults and resets.
+
 ## Pick a skill
 
 You can use plain language or specify the skill name. Each skill is a self-contained Markdown file. Use only the ones that help with the current question.
 
 | I want to… | Skill | What I should get back |
 | --- | --- | --- |
+| Find overlooked buyers and problems | [opportunity-scout](skills/opportunity-scout/SKILL.md) | Evidence, substitutes, a channel and reasons to pass |
+| Find out whether anyone would pay | [demand-test](skills/demand-test/SKILL.md) | An offer, a measurable action and a decision rule |
+| Check price, distribution and workload | [product-economics](skills/product-economics/SKILL.md) | Break-even sales, traffic requirements and sensitivity to assumptions |
+| Build something a buyer can use | [ship-mvp](skills/ship-mvp/SKILL.md) | One verified workflow, a demo and what remains unproven |
 | Learn how someone achieves exceptional results | [study-excellence](skills/study-excellence/SKILL.md) | Evidence, transferable practices and a way to train them |
 | Separate a real assignment from a loose discussion | [research-brief](skills/research-brief/SKILL.md) | Decisions, hypotheses, open questions and a finish line |
 | Find the closest prior art or a gap worth investigating | [literature-map](skills/literature-map/SKILL.md) | A defensible comparison and a discriminating experiment |

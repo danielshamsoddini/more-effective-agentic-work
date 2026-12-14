@@ -15,6 +15,11 @@ TAG = b"<!-- more-effective-agentic-work:"
 START = TAG + b"begin "
 END = TAG + b"end -->\n"
 FOOTER = TAG + b"skill "
+MODE_SUFFIX = {
+    "auto": b"",
+    "research": b"\n## Local default\n\nFor ambiguous research or startup work, prefer research mode.\n",
+    "startup": b"\n## Local default\n\nFor ambiguous research or startup work, prefer startup mode.\n",
+}
 
 
 def digest(data):
@@ -32,7 +37,7 @@ def targets(home):
     }
 
 
-def profile_update(old, body, remove):
+def profile_update(old, body, remove, mode=None):
     """Preserve content outside our block, including original trailing whitespace."""
     before, after = old or b"", b""
     kind = b"new" if old is None else b"append"
@@ -44,6 +49,10 @@ def profile_update(old, body, remove):
         if (before.count(TAG) != 2 or not sep or not close
                 or kind not in (b"new", b"append") or signature != digest(previous)):
             raise ValueError("managed instructions changed or markers damaged")
+        if mode is None:
+            # Preserve each client's choice on a routine update, including mixed installs.
+            mode = next((key for key, suffix in MODE_SUFFIX.items()
+                         if suffix and previous.endswith(suffix)), "auto")
         before = head
         if kind == b"append":
             if not head.endswith(b"\n\n"):
@@ -53,6 +62,7 @@ def profile_update(old, body, remove):
         return old
     if remove:
         return (before + after) if kind == b"append" or before or after else None
+    body += MODE_SUFFIX[mode or "auto"]
     padding = b"\n\n" if kind == b"append" else b""
     return before + padding + START + kind + b" " + digest(body) + b" -->\n" + body + END + after
 
@@ -77,7 +87,7 @@ def read(path):
     return path.read_bytes()
 
 
-def plan(clients, remove):
+def plan(clients, remove, mode=None):
     locations = targets(Path.home())
     profile = (ROOT / "AGENTS.md").read_bytes().rstrip() + b"\n"
     skills = {}
@@ -110,7 +120,10 @@ def plan(clients, remove):
                 if (update is skill_update and not remove and old is None
                         and path.parent.is_dir() and any(path.parent.iterdir())):
                     raise ValueError("existing nonempty skill directory")
-                new = update(old, body, remove)
+                if update is profile_update:
+                    new = profile_update(old, body, remove, mode)
+                else:
+                    new = skill_update(old, body, remove)
                 if new != old:
                     changes.append((path, old, new, update is skill_update))
             except ValueError as error:
@@ -147,11 +160,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("clients", nargs="+", choices=(*CLIENTS, "all"))
     parser.add_argument("--apply", action="store_true", help="write the previewed changes")
-    parser.add_argument("--remove", action="store_true", help="remove managed files and blocks")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--remove", action="store_true", help="remove managed files and blocks")
+    action.add_argument("--mode", choices=MODE_SUFFIX, help="fallback for ambiguous work (preserved on update)")
     args = parser.parse_args()
     clients = CLIENTS if "all" in args.clients else list(dict.fromkeys(args.clients))
     try:
-        changes = plan(clients, args.remove)
+        changes = plan(clients, args.remove, args.mode)
         for path, old, new, _ in changes:
             action = "remove" if new is None else "create" if old is None else "update"
             print(f"{action:6} {path}")

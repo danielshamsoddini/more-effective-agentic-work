@@ -2,6 +2,24 @@
 
 Replace bracketed text. Give the agent the evidence, the important choices and the limit of its authority. A prompt can be one sentence if the task is already clear. In a client without skill discovery, include the relevant file.
 
+## I want commercial opportunities
+
+> Startup mode. Look for [number] distinct opportunities a small part-time team could investigate. Look beyond obvious software categories. Find buyers already spending time or money on a workaround. Shortlist by first revenue and separately by long-term company potential. Include sources, strongest substitutes, first acquisition channel, what an agent can verify and explicit rejection reasons. Stay in exploration.
+
+## I need to decide whether to build
+
+> Startup mode. The idea is [idea]. Try to talk me out of it using real alternatives and buyer evidence. Work backward from [income goal] and [hours available] to price, sales, support and distribution requirements. Design the cheapest meaningful test, including a concrete offer and what result would change your mind. Do not publish or contact anyone.
+
+## I want a prototype I can judge quickly
+
+> Startup mode. Build [customer workflow] end to end within [time and cost limits]. Own implementation and testing. Give me a working package, a realistic example, a demo I can judge in two minutes and an honest account of what still needs a buyer. Stay local.
+
+## I want to evaluate the same idea twice
+
+> Research mode. What claim does [result] support? Identify the strongest confounder and one decisive check.
+
+> Now switch to startup mode. Keep the technical findings fixed. Which buyer would care about the measured difference, how would we reach them and what would establish that they will pay?
+
 ## I want to learn from someone else's work
 
 > Use study-excellence. I admire [capability]. These examples show the standard I mean. Study what lets someone achieve it consistently. Trace one difficult decision using the available evidence. Rank the habits I can adopt, tell me what you would skip and give me a way to test whether I'm getting better. Call out anything we can only learn by asking the person.

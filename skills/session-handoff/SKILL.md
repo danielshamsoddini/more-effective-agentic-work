@@ -11,6 +11,7 @@ Keep active work in the project's approved location or return a pasteable note. 
 
 ```text
 Current objective and acceptance condition:
+Working mode for this task and why, if relevant:
 Latest correction or scope change:
 Confirmed decisions and reasons:
 Still open / proposals only:
