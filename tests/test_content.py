@@ -1,0 +1,44 @@
+"""Validate this repo's deliberately simple portable skill format with stdlib."""
+
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ContentTest(unittest.TestCase):
+    def test_profile(self):
+        self.assertEqual((ROOT / "CLAUDE.md").read_text().strip(), "@AGENTS.md")
+        self.assertLess((ROOT / "AGENTS.md").stat().st_size, 6000)
+        self.assertLessEqual(len((ROOT / "docs/chat-instructions.md").read_text(encoding="utf-8")), 1500)
+
+    def test_skill_index_and_frontmatter(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        folders = [d for d in (ROOT / "skills").iterdir() if d.is_dir()]
+        self.assertTrue(folders)
+        for folder in folders:
+            with self.subTest(skill=folder.name):
+                self.assertRegex(folder.name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+                self.assertLessEqual(len(folder.name), 64)
+                self.assertEqual([f.name for f in folder.iterdir()], ["SKILL.md"])
+                source = (folder / "SKILL.md").read_text(encoding="utf-8")
+                lines = source.splitlines()
+                self.assertEqual(lines[:2], ["---", "name: " + folder.name])
+                self.assertRegex(lines[2], r"^description: \S.{10,1023}$")
+                self.assertNotIn(": ", lines[2][13:])
+                self.assertNotIn(" #", lines[2])
+                self.assertEqual(lines[3], "---")
+                self.assertTrue(lines[5].startswith("# "))
+                self.assertEqual(readme.count(f"(skills/{folder.name}/SKILL.md)"), 1)
+
+    def test_internal_links(self):
+        for parent in (ROOT, ROOT / "docs", ROOT / "tests", ROOT / "templates"):
+            for path in parent.glob("*.md"):
+                body = path.read_text(encoding="utf-8")
+                for target in re.findall(r"\]\(([^ )]+)\)", body):
+                    if target.startswith(("https://", "#")):
+                        continue
+                    dest = (path.parent / target.split("#")[0]).resolve()
+                    self.assertIn(ROOT, dest.parents)
+                    self.assertTrue(dest.is_file(), f"{path.name}: {target}")

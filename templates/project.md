@@ -1,0 +1,34 @@
+# Project instructions
+
+Copy useful parts into the target project's instructions. Replace placeholders with observed facts. Omit anything that is redundant with the code, belongs in private notes or changes every run.
+
+## Purpose and boundaries
+
+- What this project does and which component owns what.
+- Stable constraints and deliberate exclusions. Identify hidden dependencies and known traps.
+- Authoritative config and how command-line overrides, environment and defaults combine.
+
+## Work from a clean checkout
+
+| Task | Verified command | What a pass establishes | Resources and side effects |
+| --- | --- | --- | --- |
+| Setup | … | … | … |
+| Fast check | … | … | … |
+| Integration | … | … | … |
+| Reproduce baseline | … | … | … |
+
+## Facts easy to get wrong
+
+- Entry point and data flow, including sources of truth and generated files.
+- Relevant units, shapes, coordinate frames, clocks, randomness and reset behavior.
+- Which interfaces must remain stable and which artifacts must be rebuilt.
+- Which changes require which checks. Include a known failing case if useful.
+
+## Authority and budget
+
+- Which local checks are disposable, which workloads are shared, and what requires a separate decision.
+- Approved resource limits, where results belong and how to identify a completed run.
+
+## Deeper references
+
+Link only when relevant. Keep experiment-specific decisions and unfinished work in the project's own run log or handoff. Include paths to design notes, benchmark protocol, evidence and recent results where they help a new contributor.

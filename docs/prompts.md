@@ -1,0 +1,37 @@
+# Prompts I can reuse
+
+Replace bracketed text. Give the agent the evidence, the important choices and the limit of its authority. A prompt can be one sentence if the task is already clear. In a client without skill discovery, include the relevant file.
+
+## I want to learn from someone else's work
+
+> Use study-excellence. I admire [capability]. These examples show the standard I mean. Study what lets someone achieve it consistently. Trace one difficult decision using the available evidence. Rank the habits I can adopt, tell me what you would skip and give me a way to test whether I'm getting better. Call out anything we can only learn by asking the person.
+
+## I have a half-formed idea
+
+> Use research-brief. Here's my thinking so far [notes]. Separate what I've committed to from what I'm toying with. Identify the interesting question and the strongest reason it might be misguided. What would you investigate first? Keep this exploratory.
+
+## I want a serious research direction
+
+> Use literature-map. The capability I care about is [X] under [constraints]. Find the work most likely to undermine the novelty claim, including older approaches and adjacent fields. Explain exactly which assumptions differ. Give me the strongest remaining direction and a cheap result that would make you abandon it.
+
+## I want to delegate something large
+
+> I want [observable result] for [reason]. Use [existing system or reference] as the baseline. Preserve [invariants]. You own implementation, debugging and [allowed checks] within [budget]. For a consequential unresolved design choice, compare the options and give me a recommendation. Otherwise continue through verification. Show me a real case and one check that would expose a plausible wrong implementation.
+
+## I want an experiment, even if my idea loses
+
+> Use controlled-experiment. Decide whether [change] improves [metric] relative to [baseline] under [budget]. Keep [controls] fixed. First check that the change actually takes effect. Run the authorized comparisons and investigate surprises within the budget. Leave a rerun command, raw outcomes, costs, failure cases and the decision the data supports.
+
+## I want an independent second opinion
+
+> Use independent-review. Here are the original requirements, implementation and raw outputs [locations]. Reconstruct the conclusion you think they justify. Try the cheapest meaningful disproof. Tell me which claims survive and which depend on an unverified assumption. Review only.
+
+## I want to change tools without starting over
+
+> Use session-handoff. Prepare a short resume note for a new agent. Keep the latest corrections, exact artifact locations, tested commands, pending jobs, rejected directions and what remains authorized. Verify current state. Omit the conversational detours.
+
+## I just had to correct the agent again
+
+> Use improve-workflow. Which intervention in this session would be worth preventing next time? Show the smallest durable remedy, one example it fixes and one adjacent case it must leave alone. Check whether an existing rule should be rewritten or removed. Propose the change first.
+
+For an explicitly authorized public update, add: “Apply the project-independent change in my more-effective-agentic-work repo, use a synthetic example, test it and commit it. Keep project-specific details out.”
