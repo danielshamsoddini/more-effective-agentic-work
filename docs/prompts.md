@@ -10,6 +10,12 @@ Replace bracketed text. Give the agent the evidence, the important choices and t
 
 > Research mode. Use research-ideation. What do researchers assume about [capability] that we could challenge? Explore distinct mechanisms, including an idea borrowed from another field. Tell me what would surprise a skeptical expert, the strongest rival, and the cheapest test on which they predict different outcomes. Keep speculation explicit. No runs.
 
+## I want to check my scientific judgment
+
+> Use research-predictions. Before we look at results, save my prediction for [test], why I expect it, my confidence, what would change my mind and what I'd try with one month. Keep other forecasts separate. Tell me the ID and where it was saved.
+
+> Reopen [project] in the private prediction journal. What can we settle from [evidence]? Compare with our original forecasts, keep inconclusive cases visible and append what to do differently.
+
 ## I want to understand a failure
 
 > Use systematic-debugging. [Expected behavior] instead produced [observation]. Find the first divergence, test competing causes with the existing evidence and give me the smallest discriminating check. Diagnose only.

@@ -20,6 +20,7 @@ For open questions, look for a shared assumption worth challenging, an anomaly o
 | Prior art or novelty | literature-map | What closest precedent changes the contribution? |
 | Reproduction | paper-to-code | Which equation, implementation detail or evaluation choice matters? |
 | Substantial design | design-review | Which decision is hardest to reverse? |
+| Prediction or new evidence | research-predictions | What did each person expect beforehand, and what changed? |
 | Comparison | controlled-experiment | What observation would favor a competing explanation? |
 | Unexplained failure | systematic-debugging | Where does behavior first depart from expectation? |
 | Simulation or learning | robotics-rl-audit | Can the pipeline silently produce the claimed effect? |

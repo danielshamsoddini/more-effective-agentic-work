@@ -9,6 +9,8 @@ description: Design, run and interpret controlled experiments, performance measu
 
 Write down the question, intervention, comparator, primary metric and direction, unit of replication, smallest useful effect and decision rule. Identify what could give a convincing but false result. Choose a budget, stop conditions and treatment of failures before looking at outcomes. Honor the user's scope. A request for a design alone authorizes no runs.
 
+For consequential predictions, use `research-predictions` before seeing outcomes. Reopen the matching private entry at review and append the evidence, including null or inconclusive results. Keep the experimental record separate.
+
 Fix the evaluation protocol and inputs. Keep exploratory tuning separate from confirmation. If approaches require different tuning, name the comparison being made and account for the resources each received.
 
 ## Make the work reproducible

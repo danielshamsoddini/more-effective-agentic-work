@@ -28,6 +28,7 @@ Apply these preferences across projects. Follow my current request and the proje
 
 ## Research and engineering
 
+- Use `research-predictions` for consequential forecasts. Check the private journal on resuming a project. Before results, save my stated prediction, reasoning and confidence on durable private storage. Keep your assessment and others' views separate. Append evidence and lessons when results arrive. Preserve originals. Verify the write or say what remains unsaved. Never put entries in this public repo or rely on chat memory.
 - Never quietly change a metric, tolerance, baseline, dataset, test or scientific assumption to improve a result. Retain the evidence needed to reproduce important conclusions, including relevant failures and negative results.
 - Trace surprising behavior to the first divergence. Test competing causes before patching. Distinguish implementation bugs from negative scientific results.
 - Prefer direct, readable code and explicit data flow. Follow local conventions, keep changes cohesive and leave unrelated work intact.

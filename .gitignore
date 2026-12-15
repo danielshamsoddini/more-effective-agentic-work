@@ -5,3 +5,7 @@ __pycache__/
 /private/
 .env
 .env.*
+
+# Private forecast records and local writer locks
+research-predictions.jsonl
+research-predictions.jsonl.lock

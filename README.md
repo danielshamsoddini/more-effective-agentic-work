@@ -1,6 +1,6 @@
 # More effective agentic work
 
-My portable working preferences and 24 skills for Codex, Claude Code and Antigravity. Switch between scientific and commercial decisions without changing tools or losing the thread.
+My portable working preferences and 25 skills for Codex, Claude Code and Antigravity. Switch between scientific and commercial decisions without changing tools or losing the thread.
 
 [Working preferences](AGENTS.md) · [Prompts](docs/prompts.md) · [Two modes, one idea](docs/modes.md) · [Behavior checks](tests/behavior.md) · [Project starter](templates/project.md)
 
@@ -41,6 +41,7 @@ For an optional preference on one client, run `python3 install.py codex --mode s
 
 - **Get oriented.** Ask the agent to trace one real workflow, verify the baseline and capture a failure that could fool the next person. Use the [project starter](templates/project.md).
 - **Delegate a result.** Specify the outcome, what must stay fixed and the resources available. Ask for a check that would fail on a convincing wrong answer. Use the [prompt examples](docs/prompts.md) for larger assignments.
+- **Keep a prediction journal.** Before a consequential test, say what you expect and why. The agent records each person's view separately, then revisits it against the evidence. Ask “What predictions are still open for this project?” The private journal is `research-predictions.jsonl` in your saved files or on persistent disk at `~/.research-journal/research-predictions.jsonl`. Use one authoritative copy. Local files and chat storage do not sync automatically. The installer only installs the workflow.
 - **Learn from a correction.** Keep the [record](skills/improve-workflow/assets/correction.md) private. Test the smallest general rule on the failure and a case it should leave alone. Compare responses with the [paired trials](evals/README.md) before expanding the shared preferences.
 
 ## Pick a skill
@@ -64,6 +65,7 @@ You can use plain language or specify the skill name. Each skill has a short ent
 | Reproduce a published method | [paper-to-code](skills/paper-to-code/SKILL.md) | Equation-to-code mapping, discrepancies and numerical checks |
 | Choose an architecture or research design | [design-review](skills/design-review/SKILL.md) | Alternatives, behavior under stress and a recommendation |
 | Delegate a substantial change | [implement-verify](skills/implement-verify/SKILL.md) | A working path and a check that catches a plausible defect |
+| Track scientific judgment across chats | [research-predictions](skills/research-predictions/SKILL.md) | A verified private record of forecasts, revisions, outcomes and lessons |
 | Plan or run a fair comparison | [controlled-experiment](skills/controlled-experiment/SKILL.md) | Baseline, measured effect, uncertainty, evidence and decision |
 | Check a simulator, policy or training loop | [robotics-rl-audit](skills/robotics-rl-audit/SKILL.md) | Reproducers for silent errors and a clear statement of risk |
 | Challenge an important conclusion | [independent-review](skills/independent-review/SKILL.md) | The strongest counterexample or the limits of the evidence |
